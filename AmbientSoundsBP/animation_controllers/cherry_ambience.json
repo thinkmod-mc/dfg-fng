@@ -1,0 +1,99 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    
+    "controller.animation.cherry_leaves": {
+      "states": {
+        "default": {
+          "transitions": [ { "play": "query.biome_has_any_tag('cherry_grove')" } ]
+        },
+        "play": {
+          "on_entry": [ "/execute as @a at @s run playsound boi.amb.cherry_leaves @s ~ ~ ~ 1 1" ],
+          "transitions": [
+            { "default": "!query.biome_has_any_tag('cherry_grove')" },
+            { "play": "query.state_time >= 15.0" } 
+          ]
+        }
+      }
+    },
+
+    "controller.animation.cherry_birds": {
+      "states": {
+        "default": {
+          "transitions": [ { "play": "query.biome_has_any_tag('cherry_grove')" } ]
+        },
+        "play": {
+          "on_entry": [ "/execute as @a at @s run playsound boi.amb.cherry_birds @s ~ ~ ~ 1 1" ],
+          "transitions": [
+            { "default": "!query.biome_has_any_tag('cherry_grove')" },
+            { "play": "query.state_time >= 20.0" }
+          ]
+        }
+      }
+    },
+
+    "controller.animation.cherry_music": {
+      "states": {
+        "default": {
+          "transitions": [ { "waiting": "query.biome_has_any_tag('cherry_grove')" } ]
+        },
+        "waiting": {
+          "transitions": [
+            { "default": "!query.biome_has_any_tag('cherry_grove')" },
+            { "play_music": "query.state_time >= math.random(60, 180)" }
+          ]
+        },
+        "play_music": {
+          "on_entry": [ "/execute as @a at @s run playsound boi.amb.cherry_music @s ~ ~ ~ 1 1" ],
+          "transitions": [
+            { "default": "!query.biome_has_any_tag('cherry_grove')" },
+            { "waiting": "query.state_time >= 180.0" }
+          ]
+        }
+      }
+    },
+
+    "controller.animation.cherry_random1": {
+      "states": {
+        "default": {
+          "transitions": [ { "wait_random": "query.biome_has_any_tag('cherry_grove')" } ]
+        },
+        "wait_random": {
+          "transitions": [
+            { "default": "!query.biome_has_any_tag('cherry_grove')" },
+            { "play_random": "query.state_time >= math.random(15, 35)" }
+          ]
+        },
+        "play_random": {
+          "on_entry": [ "/execute as @a at @s run playsound boi.amb.cherry_random1 @s ~ ~ ~ 1 1" ],
+          "transitions": [
+            { "default": "!query.biome_has_any_tag('cherry_grove')" },
+            { "wait_random": "query.state_time >= 3.0" }
+          ]
+        }
+      }
+    },
+
+    "controller.animation.cherry_random2": {
+      "states": {
+        "default": {
+          "transitions": [ { "wait_random": "query.biome_has_any_tag('cherry_grove')" } ]
+        },
+        "wait_random": {
+          "transitions": [
+            { "default": "!query.biome_has_any_tag('cherry_grove')" },
+            { "play_random": "query.state_time >= math.random(30, 70)" }
+          ]
+        },
+        "play_random": {
+          "on_entry": [ "/execute as @a at @s run playsound boi.amb.cherry_random2 @s ~ ~ ~ 1 1" ],
+          "transitions": [
+            { "default": "!query.biome_has_any_tag('cherry_grove')" },
+            { "wait_random": "query.state_time >= 2.0" }
+          ]
+        }
+      }
+    }
+
+  }
+}
